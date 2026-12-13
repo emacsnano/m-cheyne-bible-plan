@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M'Cheyne Bible Reading Plan</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <h1>M'Cheyne Bible Plan</h1>
+          <p class="subtitle">Old Testament once · New Testament &amp; Psalms twice</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="downloadPdfBtn" class="btn btn-ghost" title="Print or save as PDF">Download PDF</button>
+        <button id="todayBtn" class="btn btn-ghost" title="Jump to today">Today</button>
+        <button id="themeToggle" class="btn btn-icon" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Stats & Streak Banner -->
+      <section class="stats-row" aria-label="Reading statistics">
+        <div class="stat-card">
+          <span class="stat-label">Current Streak</span>
+          <strong class="stat-value" id="currentStreak">0 days</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Longest Streak</span>
+          <strong class="stat-value" id="longestStreak">0 days</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Days Completed</span>
+          <strong class="stat-value" id="daysCompleted">0 / 365</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Year Progress</span>
+          <strong class="stat-value" id="yearProgress">0%</strong>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="yearProgressBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Day Reading Card -->
+      <section class="reading-card" aria-label="Daily readings">
+        <div class="reading-header">
+          <div class="day-nav">
+            <button id="prevDayBtn" class="btn btn-icon" aria-label="Previous day">←</button>
+            <div class="day-title-group">
+              <span class="day-badge" id="dayBadge">Day 1 of 365</span>
+              <h2 id="dayLabel">January 1</h2>
+            </div>
+            <button id="nextDayBtn" class="btn btn-icon" aria-label="Next day">→</button>
+          </div>
+          <button id="markAllBtn" class="btn btn-primary">Mark All Complete</button>
+        </div>
+
+        <div class="readings-columns">
+          <div class="reading-group">
+            <h3>Family Readings</h3>
+            <div id="familyReadings" class="reading-list"></div>
+          </div>
+          <div class="reading-group">
+            <h3>Secret Readings</h3>
+            <div id="secretReadings" class="reading-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 365-Day Heatmap & Month Browser -->
+      <section class="calendar-card" aria-label="Year overview">
+        <div class="calendar-header">
+          <div>
+            <h3>Year at a Glance</h3>
+            <p class="calendar-sub">Click any day to view or update its readings</p>
+          </div>
+          <div class="calendar-controls">
+            <select id="monthSelect" aria-label="Jump to month">
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="heatmapGrid" class="heatmap-grid" role="grid" aria-label="365 day progress grid"></div>
+
+        <div class="heatmap-legend">
+          <span>Less</span>
+          <span class="legend-box level-0" title="0 readings"></span>
+          <span class="legend-box level-1" title="1 reading"></span>
+          <span class="legend-box level-2" title="2 readings"></span>
+          <span class="legend-box level-3" title="3 readings"></span>
+          <span class="legend-box level-4" title="All 4 readings"></span>
+          <span>Complete</span>
+        </div>
+      </section>
+
+      <!-- Backup & Reset -->
+      <footer class="footer-actions">
+        <button id="exportBtn" class="btn btn-ghost">Export Progress</button>
+        <label class="btn btn-ghost file-label">
+          Import Progress
+          <input id="importInput" type="file" accept="application/json" hidden />
+        </label>
+        <button id="resetBtn" class="btn btn-danger-ghost">Reset All</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Printable 12-Month Calendar (hidden on screen, shown in PDF/Print) -->
+  <section id="printCalendar" class="print-only" aria-hidden="true"></section>
+
+  <script src="mcheyne-data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
